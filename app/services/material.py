@@ -56,7 +56,6 @@ def search_videos_pexels(
             query_url,
             headers=headers,
             proxies=config.proxy,
-            verify=False,
             timeout=(30, 60),
         )
         response = r.json()
@@ -112,7 +111,7 @@ def search_videos_pixabay(
 
     try:
         r = requests.get(
-            query_url, proxies=config.proxy, verify=False, timeout=(30, 60)
+            query_url, proxies=config.proxy, timeout=(30, 60)
         )
         response = r.json()
         video_items = []
@@ -167,7 +166,7 @@ def save_video(video_url: str, save_dir: str = "") -> str:
     with open(video_path, "wb") as f:
         f.write(
             requests.get(
-                video_url, proxies=config.proxy, verify=False, timeout=(60, 240)
+                video_url, proxies=config.proxy, timeout=(60, 240)
             ).content
         )
 
